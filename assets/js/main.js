@@ -69,7 +69,7 @@
   }
   function openCat(i) {
     shown = (i + cats.length) % cats.length;
-    cats.forEach(function (c, k) { c.classList.toggle('on', k === shown); });
+    cats.forEach(function (c, k) { c.classList.toggle('on', k === shown); c.setAttribute('aria-pressed', k === shown); });
     follow(shown);
   }
 
@@ -113,9 +113,7 @@
   cats.forEach(function (c, i) {
     c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && shown !== i) openCat(i); });
     c.addEventListener('focus', function () { openCat(i); });
-    var wasOpen = true;
-    c.addEventListener('pointerdown', function () { wasOpen = shown === i; });
-    c.addEventListener('click', function (e) { if (!wasOpen) { e.preventDefault(); openCat(i); wasOpen = true; } });
+    c.addEventListener('click', function () { openCat(i); });
   });
 
   kp.addEventListener('click', function () { slide(ki - 1); });
