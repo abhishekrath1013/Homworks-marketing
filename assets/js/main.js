@@ -38,7 +38,7 @@
     painted = i;
     $('#kitH').innerHTML = lines(r.titleLines, r.title);
     $('#kitText').innerHTML = lines(r.textLines, r.text);
-    $('#kitPills').innerHTML = r.tags.map(function (t) { return '<a href="' + esc(window.DESIGN_STYLES) + '">' + esc(t) + '</a>'; }).join('');
+    $('#kitPills').innerHTML = r.tags.map(function (t, n) { return '<a href="' + esc((r.tagLinks || [])[n] || window.DESIGN_STYLES) + '">' + esc(t) + '</a>'; }).join('');
     var link = $('#kitLink'); link.href = r.link[1]; $('span', link).textContent = r.link[0];
     kt.innerHTML = r.cards.map(function (c) {
       return '<a class="kcard" href="' + esc(c[0]) + '"><figure><img' + (noPhotos ? '' : ' src="' + esc(c[1]) + '"') + ' alt="' + esc(c[2]) + '"></figure><div><h3>' + esc(c[2]) + '</h3><p>' + esc(c[3]) + '</p></div></a>';
@@ -139,32 +139,40 @@
 
   /* ---------- videos: addresses come from config.js ---------- */
   var VIDEOS = CFG.videos || {};
-  function player(src) { var v = document.createElement('video'); v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; return v; }
-  $('#facPlay').hidden = !VIDEOS.factory;                  /* no button until there is a factory video to play */
-  $('#facPlay').addEventListener('click', function () {
-    var photo = $('#facPhoto'), v = player(VIDEOS.factory);
-    photo.appendChild(v); $('#facPlay').hidden = true; v.focus();
-  });
-
-  /* ---------- factory photo: moves more slowly than the page (parallax) ---------- */
+  function player(src) {                                   /* src may be one address, or several to try in turn */
+    var v = document.createElement('video'); v.controls = true; v.autoplay = true; v.playsInline = true;
+    [].concat(src).forEach(function (u) { var s = document.createElement('source'); s.src = u; v.appendChild(s); });
+    return v;
+  }
+  /* ---------- factory film: takes the photo's place and plays silently while it is on screen ---------- */
   (function () {
-    var frame = $('#facPhoto'), pic = $('img', frame), waiting = false, ZOOM = 1.16;
-    if (calm) return;                                      /* the visitor asked for less motion: keep the photo still */
-    frame.classList.add('plx');
-    function place() {
-      waiting = false;
-      var r = frame.getBoundingClientRect(), vh = window.innerHeight;
-      /* spare photo above and below the frame once enlarged: the drift stays inside the smaller one, so no edge ever shows */
-      var extra = (ZOOM - 1) / 2 * pic.offsetHeight;
-      var room = Math.max(0, Math.min(extra - pic.offsetTop, pic.offsetTop + pic.offsetHeight + extra - frame.clientHeight) - 1);   /* 1px in hand for rounding */
-      var at = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / ((vh + r.height) / 2)));   /* 1 entering, -1 leaving */
-      pic.style.transform = 'translate3d(0,' + (-at * room).toFixed(1) + 'px,0) scale(' + ZOOM + ')';
-    }
-    function queue() { if (!waiting) { waiting = true; window.requestAnimationFrame(place); } }
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    window.addEventListener('load', queue);
-    place();
+    var frame = $('#facPhoto'), photo = $('img', frame), button = $('#facSound');
+    var files = [].concat(VIDEOS.factory || []);             /* one address, or several to try in turn */
+    if (!files.length || !files[0]) return;                  /* no film: the photo stays */
+    var v = document.createElement('video'), watching = false;
+    var quiet = !calm && !(navigator.connection && navigator.connection.saveData);   /* no self-starting film for less-motion or data-saver visitors */
+    v.className = 'fac-video'; v.muted = v.defaultMuted = v.loop = v.playsInline = true; v.preload = 'none';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Film: inside the Homworks factory');
+    v.poster = photo.getAttribute('src');
+    files.forEach(function (src) { var s = document.createElement('source'); s.src = src; s.type = 'video/mp4'; v.appendChild(s); });
+    v.lastChild.addEventListener('error', function () {      /* none of the addresses works: put the photo back */
+      frame.replaceChild(photo, v); frame.classList.remove('has-video', 'watching'); button.hidden = true;
+    });
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    frame.replaceChild(v, photo); frame.classList.add('has-video'); button.hidden = false;
+    if (!quiet) $('span', button).textContent = 'Play the film';
+    new IntersectionObserver(function (seen) {
+      var on = seen[seen.length - 1].isIntersecting;
+      if (!on) { if (!inFullScreen()) v.pause(); }
+      else if (!watching && quiet) play();
+    }, { threshold: .25 }).observe(frame);
+    function inFullScreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    button.addEventListener('click', function () {          /* from the start, with sound and the usual controls */
+      watching = true; button.hidden = true; frame.classList.add('watching');
+      v.loop = false; v.muted = false; v.controls = true;
+      if (v.readyState) v.currentTime = 0;
+      play(); v.focus({ preventScroll: true });
+    });
   })();
 
   /* ---------- footer social links ---------- */
@@ -192,7 +200,8 @@
 
   function whatsappLink(d) {
     var text = ['Hi Homworks, I would like a free consultation.', 'Name: ' + d.name, 'Phone: ' + d.phone, 'Email: ' + d.email,
-      d.city ? 'City: ' + d.city : '', d.need ? 'Planning: ' + d.need : ''].filter(Boolean).join('\n');
+      d.city ? 'City: ' + d.city : '', d.need ? 'Planning: ' + d.need : '',
+      d.dealership === 'Yes' ? 'Interested in dealership: Yes' : ''].filter(Boolean).join('\n');
     return 'https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
   }
 
@@ -206,6 +215,7 @@
 
     var data = {};
     ['name', 'phone', 'email', 'city', 'need'].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
+    data.dealership = form.elements.dealership.checked ? 'Yes' : 'No';
     if (form.elements.company.value) return;               /* hidden field: only bots fill it */
 
     var wa = whatsappLink(data);
