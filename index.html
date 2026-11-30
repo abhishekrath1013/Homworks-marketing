@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Manrope:wght@200..800&family=Public+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-bg.webp">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -88,15 +88,16 @@
   </div>
 </section>
 
-<!-- KITCHENS -->
-<section class="kit" aria-labelledby="kitH">
+<!-- SHOWCASE: follows the open room card above (assets/js/rooms-data.js) -->
+<section class="kit" id="showcase" aria-labelledby="kitH">
   <div class="canvas">
     <div class="kit-copy">
       <h2 id="kitH">The kitchen of your<br> dreams</h2>
-      <p>Once only a place to cook, the kitchen is now where<br> families gather. Choose from six layouts in six styles,<br> shaped around the people who use it.</p>
-      <div class="pills"><a href="https://homworks-website.vercel.app/design-styles.html">Indian Classic</a><a href="https://homworks-website.vercel.app/design-styles.html">Contemporary</a><a href="https://homworks-website.vercel.app/design-styles.html">Indian Traditional</a><a href="https://homworks-website.vercel.app/design-styles.html">Minimalistic</a><a href="https://homworks-website.vercel.app/design-styles.html">Modern</a><a href="https://homworks-website.vercel.app/design-styles.html">English Classic</a></div>
-      <a class="kit-link" href="https://homworks-website.vercel.app/modular-kitchens.html"><span>Explore modular kitchens</span><span aria-hidden="true">›</span></a>
+      <p id="kitText">Once only a place to cook, the kitchen is now where<br> families gather. Choose from six layouts in six styles,<br> shaped around the people who use it.</p>
+      <div class="pills" id="kitPills"><a href="https://homworks-website.vercel.app/design-styles.html">Indian Classic</a><a href="https://homworks-website.vercel.app/design-styles.html">Contemporary</a><a href="https://homworks-website.vercel.app/design-styles.html">Indian Traditional</a><a href="https://homworks-website.vercel.app/design-styles.html">Minimalistic</a><a href="https://homworks-website.vercel.app/design-styles.html">Modern</a><a href="https://homworks-website.vercel.app/design-styles.html">English Classic</a></div>
+      <a class="kit-link" id="kitLink" href="https://homworks-website.vercel.app/modular-kitchens.html"><span>Explore modular kitchens</span><span aria-hidden="true">›</span></a>
     </div>
+    <div class="kit-right">
     <div class="rail" id="rail"><div class="ktrack" id="ktrack">
         <a class="kcard" href="https://homworks-website.vercel.app/kitchen-l-shaped.html"><figure><img src="assets/img/kitchen-l-shaped.jpg" alt="L-shaped modular kitchen" loading="lazy"></figure><div><h3>L-shaped</h3><p>A popular corner layout with an efficient work triangle and room for an island.</p></div></a>
         <a class="kcard" href="https://homworks-website.vercel.app/kitchen-u-shaped.html"><figure><img src="assets/img/kitchen-u-shaped.jpg" alt="U-shaped modular kitchen" loading="lazy"></figure><div><h3>U-shaped</h3><p>Three-sided cabinetry saves space and adds storage for shared cooking.</p></div></a>
@@ -108,6 +109,7 @@
     <div class="rail-nav">
       <button type="button" class="round" id="kprev" aria-label="Previous layouts"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <button type="button" class="round" id="knext" aria-label="Next layouts"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
     </div>
   </div>
 </section>
@@ -208,6 +210,7 @@
 <script src="assets/js/config.js?v=2"></script>
 <script src="assets/js/glass.js?v=4"></script>
 <script src="assets/js/guide-data.js?v=2"></script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/rooms-data.js?v=1"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>

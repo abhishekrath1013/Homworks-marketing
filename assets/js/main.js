@@ -16,41 +16,128 @@
   /* buttons that lead back to the form also put the cursor in it */
   $$('[data-focus-form]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { $('#leadForm .f-name').focus({ preventScroll: true }); }, 700); }); });
 
-  /* ---------- what we design: cards open in turn; hover or tap opens one, a second tap follows its link ---------- */
-  var box = $('#cards'), cats = $$('.cat', box), shown = 2, loop = 0, DUR = 6000, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, inView = false;
+  /* ---------- what we design: room cards open in turn, and the showcase below follows the open card ---------- */
+  var box = $('#cards'), cats = $$('.cat', box), shown = 2, loop = 0, DUR = 6000, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ROOMS = window.ROOMS || [], showcase = $('#showcase'), painted = 2, swapT = 0;
+  var rail = $('#rail'), kt = $('#ktrack'), kp = $('#kprev'), kn = $('#knext'), kcards = $$('.kcard', kt), ki = 0;
   box.style.setProperty('--dur', DUR + 'ms');
-  function openCat(i) { shown = (i + cats.length) % cats.length; cats.forEach(function (c, k) { c.classList.toggle('on', k === shown); }); }
-  function play() { clearInterval(loop); box.classList.remove('paused'); if (!calm && inView) loop = setInterval(function () { openCat(shown + 1); }, DUR); }
-  function hold() { clearInterval(loop); box.classList.add('paused'); }
-  function restart() { var bar = $('.prog i', cats[shown]); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; play(); }
-  cats.forEach(function (c, i) {
-    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && shown !== i) openCat(i); });
-    c.addEventListener('focus', function () { openCat(i); hold(); });
-    var wasOpen = true;
-    c.addEventListener('pointerdown', function () { wasOpen = shown === i; });
-    c.addEventListener('click', function (e) { if (!wasOpen) { e.preventDefault(); openCat(i); wasOpen = true; } });
-  });
-  box.addEventListener('mouseenter', hold);
-  box.addEventListener('mouseleave', restart);
-  if (window.IntersectionObserver) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) restart(); else clearInterval(loop); }, { threshold: .25 }).observe(box);
 
-  /* ---------- kitchen layouts rail ---------- */
-  var rail = $('#rail'), kt = $('#ktrack'), kcards = $$('.kcard', kt), kp = $('#kprev'), kn = $('#knext'), ki = 0;
-  function maxShift() { return Math.max(0, kcards[kcards.length - 1].offsetLeft + kcards[kcards.length - 1].offsetWidth - kcards[0].offsetLeft - rail.clientWidth); }
+  /* kitchen photos and the like slide in a rail */
+  function maxShift() { var end = kcards[kcards.length - 1]; return Math.max(0, end.offsetLeft + end.offsetWidth - kcards[0].offsetLeft - rail.clientWidth); }
   function slide(i) {
     var step = kcards[1].offsetLeft - kcards[0].offsetLeft, last = Math.ceil((maxShift() - 1) / step);
     ki = Math.max(0, Math.min(last, i));
     kt.style.transform = 'translateX(' + (-Math.min(ki * step, maxShift())) + 'px)';
     kp.disabled = ki === 0; kn.disabled = ki >= last; rail.classList.toggle('end', ki >= last);
   }
+
+  function lines(list, plain) { return list ? list.map(esc).join('<br> ') : esc(plain); }
+  function paint(i, noPhotos) {
+    var r = ROOMS[i];
+    if (!r) return;
+    painted = i;
+    $('#kitH').innerHTML = lines(r.titleLines, r.title);
+    $('#kitText').innerHTML = lines(r.textLines, r.text);
+    $('#kitPills').innerHTML = r.tags.map(function (t) { return '<a href="' + esc(window.DESIGN_STYLES) + '">' + esc(t) + '</a>'; }).join('');
+    var link = $('#kitLink'); link.href = r.link[1]; $('span', link).textContent = r.link[0];
+    kt.innerHTML = r.cards.map(function (c) {
+      return '<a class="kcard" href="' + esc(c[0]) + '"><figure><img' + (noPhotos ? '' : ' src="' + esc(c[1]) + '"') + ' alt="' + esc(c[2]) + '"></figure><div><h3>' + esc(c[2]) + '</h3><p>' + esc(c[3]) + '</p></div></a>';
+    }).join('');
+    kcards = $$('.kcard', kt);
+    kt.style.transition = 'none'; slide(0); void kt.offsetWidth; kt.style.transition = '';
+  }
+  /* on phones the rooms differ in height: reserve the tallest, so the page below never jumps when the room changes */
+  var settledAt = 0;
+  function settle() {
+    if (window.innerWidth === settledAt) return;
+    settledAt = window.innerWidth;
+    showcase.style.minHeight = '';
+    if (window.innerWidth > 900 || !ROOMS.length) return;
+    var parts = [$('#kitH'), $('#kitText'), $('#kitPills'), $('#kitLink'), kt];
+    var keep = parts.map(function (e) { return [e, e.innerHTML, e.getAttribute('href')]; });
+    var was = painted, tallest = 0;
+    ROOMS.forEach(function (r, i) { paint(i, true); tallest = Math.max(tallest, showcase.offsetHeight); });
+    keep.forEach(function (k) { k[0].innerHTML = k[1]; if (k[2]) k[0].setAttribute('href', k[2]); });
+    painted = was; kcards = $$('.kcard', kt); slide(0);
+    showcase.style.minHeight = tallest + 'px';
+  }
+  function follow(i) {
+    clearTimeout(swapT);
+    if (i === painted) { showcase.classList.remove('swap'); return; }
+    showcase.classList.add('swap');                                  /* fade out, change, fade in */
+    swapT = setTimeout(function () { paint(i); showcase.classList.remove('swap'); }, calm ? 0 : 280);
+  }
+  function openCat(i) {
+    shown = (i + cats.length) % cats.length;
+    cats.forEach(function (c, k) { c.classList.toggle('on', k === shown); });
+    follow(shown);
+  }
+
+  /* the timer runs while the cards or the showcase are on screen, and waits while someone is using either */
+  var seen = { cards: false, show: false }, held = false, leaveT = 0, idleT = 0;
+  var zones = [box, $('.kit-copy', showcase), $('.kit-right', showcase)];
+  var hoverQ = window.matchMedia('(hover: hover)');
+  function visible() { return seen.cards || seen.show; }
+  function stop() { clearInterval(loop); loop = 0; box.classList.add('paused'); }
+  function start() {
+    clearInterval(loop); box.classList.remove('paused');
+    var bar = $('.prog i', cats[shown]); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    if (!calm) loop = setInterval(function () { openCat(shown + 1); }, DUR);
+  }
+  function hold() { clearTimeout(leaveT); held = true; stop(); }
+  function busy() { return zones.some(function (z) { return (hoverQ.matches && z.matches(':hover')) || (z.contains(document.activeElement) && document.activeElement.matches(':focus-visible')); }); }
+  function release(wait, force) {
+    clearTimeout(leaveT);
+    leaveT = setTimeout(function () { if (held && (force || !busy())) { held = false; if (visible()) start(); } }, wait);
+  }
+  zones.forEach(function (z) {
+    z.addEventListener('mouseenter', function () { if (hoverQ.matches) hold(); });
+    z.addEventListener('mouseleave', function () { if (hoverQ.matches) release(160); });
+    z.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) hold(); });
+    z.addEventListener('focusout', function () { release(160); });
+    z.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') return;                    /* a tap holds it, then it carries on after a quiet spell */
+      hold(); clearTimeout(idleT); idleT = setTimeout(function () { release(0, true); }, 12000);
+    }, { passive: true });
+  });
+  if (window.IntersectionObserver) {
+    var watcher = new IntersectionObserver(function (entries) {
+      var before = visible();
+      entries.forEach(function (en) { seen[en.target === box ? 'cards' : 'show'] = en.isIntersecting; });
+      if (held) return;
+      if (visible() && !before) start(); else if (!visible()) stop();
+    }, { threshold: .15 });
+    watcher.observe(box); watcher.observe(showcase);
+  }
+
+  cats.forEach(function (c, i) {
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && shown !== i) openCat(i); });
+    c.addEventListener('focus', function () { openCat(i); });
+    var wasOpen = true;
+    c.addEventListener('pointerdown', function () { wasOpen = shown === i; });
+    c.addEventListener('click', function (e) { if (!wasOpen) { e.preventDefault(); openCat(i); wasOpen = true; } });
+  });
+
   kp.addEventListener('click', function () { slide(ki - 1); });
   kn.addEventListener('click', function () { slide(ki + 1); });
-  kcards.forEach(function (c, i) { c.addEventListener('focus', function () { if (i < ki || c.offsetLeft - kcards[0].offsetLeft + c.offsetWidth > ki * (kcards[1].offsetLeft - kcards[0].offsetLeft) + rail.clientWidth) slide(i); rail.scrollLeft = 0; }); });
+  kt.addEventListener('focusin', function (e) {
+    var c = e.target.closest('.kcard'), i = kcards.indexOf(c);
+    if (i < 0) return;
+    var left = c.offsetLeft - kcards[0].offsetLeft, from = ki * (kcards[1].offsetLeft - kcards[0].offsetLeft);
+    if (i < ki || left + c.offsetWidth > from + rail.clientWidth) slide(i);
+    rail.scrollLeft = 0;
+  });
   var kx = null;
   rail.addEventListener('touchstart', function (e) { kx = e.touches[0].clientX; }, { passive: true });
   rail.addEventListener('touchend', function (e) { if (kx === null) return; var dx = e.changedTouches[0].clientX - kx; kx = null; if (Math.abs(dx) > 45) slide(ki + (dx < 0 ? 1 : -1)); }, { passive: true });
-  window.addEventListener('resize', function () { slide(ki); });
+  window.addEventListener('resize', function () { settle(); slide(ki); });
   slide(0);
+  settle();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { settledAt = 0; settle(); });
+  /* fetch the other rooms' photos in the background, so a change never shows empty frames */
+  window.addEventListener('load', function () {
+    setTimeout(function () { ROOMS.forEach(function (r, i) { if (i !== 2) r.cards.slice(0, 3).forEach(function (c) { new Image().src = c[1]; }); }); }, 1500);
+  });
 
   /* ---------- videos: addresses come from config.js ---------- */
   var VIDEOS = CFG.videos || {};

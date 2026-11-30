@@ -38,7 +38,8 @@ After a submission succeeds, the page fires a `lead:sent` event on `document`. A
 
     index.html                 page markup
     assets/css/style.css       styles; desktop sizes are the 1776px design scaled by --u
-    assets/js/main.js          form, guide cards, "see all", testimonials
+    assets/js/main.js          form, room cards and showcase, guide cards, testimonials
+    assets/js/rooms-data.js    what the showcase shows for each room card
     assets/js/glass.js         liquid glass effect (see below)
     assets/js/guide-data.js    text for the 16 guide cards
     assets/img, assets/video   images and the walkthrough video
