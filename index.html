@@ -16,14 +16,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Manrope:wght@200..800&family=Public+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-bg.webp">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <a class="nav-logo" href="#top" aria-label="Homworks"><img src="assets/img/logo-nav.svg" alt="Homworks" width="176" height="42"></a>
-  <nav class="nav-links" id="navLinks" aria-label="Homworks website"><a href="https://homworks-website.vercel.app/full-home-interiors.html">Home Interiors</a><a href="https://homworks-website.vercel.app/modular-kitchens.html">Modular Kitchen</a><a href="https://homworks-website.vercel.app/living-rooms.html">Living Room</a><a href="https://homworks-website.vercel.app/how-it-works.html">How it works</a></nav>
-  <a class="nav-cta" href="#book">Book a FREE Consultation</a>
+  <nav class="nav-links" id="navLinks" aria-label="Main"><a href="https://homworks-website.vercel.app/about-us.html">About</a><a href="#rooms">Products</a><a href="https://homworks-website.vercel.app/projects.html">Gallery</a><a href="#contact">Contact</a></nav>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i><i></i></button>
 </header>
 
@@ -34,10 +33,10 @@
   <img class="hero-bg" src="assets/img/hero-bg.webp" alt="" fetchpriority="high">
   <div class="hero-card">
     <div class="hero-offer">
-      <h1 id="h1"><span class="l1">from dull</span> <span class="l2">to dazzling, in</span> <img class="mark" src="assets/img/mark-30days.webp" alt="30 days or it’s free*" width="1464" height="1086"></h1>
+      <h1 id="h1"><span class="l1">from dull</span> <span class="l2">to dazzling, in</span> <img class="mark" src="assets/img/mark-30days.webp?v=4" alt="30 days or it’s free*" width="1464" height="1086"></h1>
       <p>Approve your 3D design and fixed quote. Stay<br> updated from production to handover.</p>
     </div>
-    <form class="lead" id="leadForm" novalidate>
+    <form class="lead glass" id="leadForm" data-glass="bezel:46;bend:58;blur:2.5;fringe:.06" novalidate>
       <h2>Tell us a little about your home</h2>
       <p class="lead-sub">Our Homworks designer will call you within 24 hours to<br> arrange your complimentary consultation.</p>
       <input class="f-name" name="name" required placeholder="Your full name" autocomplete="name" aria-label="Your full name">
@@ -47,7 +46,7 @@
       <select class="f-need" name="need" aria-label="What are you planning?"><option value="">What are you planning?</option><option>Full home interiors</option><option>Modular kitchen</option><option>Wardrobes</option><option>Living room</option><option>Bedroom</option><option>Renovation</option></select>
       <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Book my free consultation</button>
-      <p class="lead-note">By submitting, you agree to receive a call or WhatsApp from Homworks about your project.<br> We respect your privacy.</p>
+      <p class="lead-note">By submitting, you agree to receive a call or WhatsApp from Homworks about your<br> project. We respect your privacy.</p>
       <div class="lead-status" id="leadStatus" role="status" aria-live="polite" hidden></div>
     </form>
   </div>
@@ -74,19 +73,41 @@
   <div class="g2-back" id="gBack" hidden></div>
 </section>
 
-<!-- COMPLETED WORKS -->
-<section class="works" aria-labelledby="worksH">
+<!-- WHAT WE DESIGN -->
+<section class="rooms" id="rooms" aria-labelledby="roomsH">
+  <div class="rooms-h">
+    <p class="eyebrow dash">What We Design</p>
+    <h2 id="roomsH">Every room, in models<br> <em>you can picture.</em></h2>
+    <p class="rooms-sub">Kitchens, bedrooms, wardrobes, living rooms and kids’<br> rooms – each shown in the layouts and styles our designers<br> build most.</p>
+  </div>
+  <div class="cards" id="cards">
+    <a class="cat" href="https://homworks-website.vercel.app/full-home-interiors.html"><img src="assets/img/room-2.webp" alt="" loading="lazy"><small>Whole-home design</small><b>Full Home Interiors</b><span class="chip">View designs</span><span class="prog"><i></i></span></a>
+    <a class="cat" href="https://homworks-website.vercel.app/living-rooms.html"><img src="assets/img/room-1.webp" alt="" loading="lazy"><small>Storage &amp; TV units</small><b>Living Area</b><span class="chip">View designs</span><span class="prog"><i></i></span></a>
+    <a class="cat on" href="https://homworks-website.vercel.app/modular-kitchens.html"><img src="assets/img/room-0.webp" alt="" loading="lazy"><small>Six engineered layouts</small><b>Modular Kitchen</b><span class="chip">View designs</span><span class="prog"><i></i></span></a>
+    <a class="cat" href="https://homworks-website.vercel.app/bedrooms.html"><img src="assets/img/room-3.webp" alt="" loading="lazy"><small>Master to kids’ rooms</small><b>Bedroom</b><span class="chip">View designs</span><span class="prog"><i></i></span></a>
+  </div>
+</section>
+
+<!-- KITCHENS -->
+<section class="kit" aria-labelledby="kitH">
   <div class="canvas">
-    <div class="works-h">
-      <p class="eyebrow dash">Completed Works</p>
-      <h2 id="worksH">Bespoke homes crafted<br> from the ground up</h2>
-      <a class="viewall" href="https://homworks-website.vercel.app/projects.html">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="kit-copy">
+      <h2 id="kitH">The kitchen of your<br> dreams</h2>
+      <p>Once only a place to cook, the kitchen is now where<br> families gather. Choose from six layouts in six styles,<br> shaped around the people who use it.</p>
+      <div class="pills"><a href="https://homworks-website.vercel.app/design-styles.html">Indian Classic</a><a href="https://homworks-website.vercel.app/design-styles.html">Contemporary</a><a href="https://homworks-website.vercel.app/design-styles.html">Indian Traditional</a><a href="https://homworks-website.vercel.app/design-styles.html">Minimalistic</a><a href="https://homworks-website.vercel.app/design-styles.html">Modern</a><a href="https://homworks-website.vercel.app/design-styles.html">English Classic</a></div>
+      <a class="kit-link" href="https://homworks-website.vercel.app/modular-kitchens.html"><span>Explore modular kitchens</span><span aria-hidden="true">›</span></a>
     </div>
-    <div class="mosaic">
-      <a class="work w1" href="https://homworks-website.vercel.app/projects.html"><figure><img src="assets/img/work-1.webp" alt="Contemporary Indian living and kitchen" loading="lazy"></figure><div class="cap"><b>Contemporary Indian Living</b><span>Indiranagar, Bengaluru</span></div></a>
-      <a class="work w2" href="https://homworks-website.vercel.app/projects.html"><figure><img src="assets/img/work-2.webp" alt="The Modern Family Lounge" loading="lazy"></figure><div class="cap"><b>The Modern Family Lounge</b><span>Adyar, Chennai</span></div></a>
-      <a class="work w3" href="https://homworks-website.vercel.app/projects.html"><figure><img src="assets/img/work-3.webp" alt="Modern living, refined" loading="lazy"></figure><div class="cap"><b>Modern Living, Refined</b><span>Jubilee Hills, Hyderabad</span></div></a>
-      <a class="work w4" href="https://homworks-website.vercel.app/projects.html"><figure><img src="assets/img/work-4.webp" alt="The Urban Indian Home" loading="lazy"></figure><div class="cap"><b>The Urban Indian Home</b><span>Adyar, Chennai</span></div></a>
+    <div class="rail" id="rail"><div class="ktrack" id="ktrack">
+        <a class="kcard" href="https://homworks-website.vercel.app/kitchen-l-shaped.html"><figure><img src="assets/img/kitchen-l-shaped.jpg" alt="L-shaped modular kitchen" loading="lazy"></figure><div><h3>L-shaped</h3><p>A popular corner layout with an efficient work triangle and room for an island.</p></div></a>
+        <a class="kcard" href="https://homworks-website.vercel.app/kitchen-u-shaped.html"><figure><img src="assets/img/kitchen-u-shaped.jpg" alt="U-shaped modular kitchen" loading="lazy"></figure><div><h3>U-shaped</h3><p>Three-sided cabinetry saves space and adds storage for shared cooking.</p></div></a>
+        <a class="kcard" href="https://homworks-website.vercel.app/kitchen-galley.html"><figure><img src="assets/img/kitchen-galley.jpg" alt="Galley modular kitchen" loading="lazy"></figure><div><h3>Galley</h3><p>Facing walls maximize storage and create an efficient work triangle in narrow spaces.</p></div></a>
+        <a class="kcard" href="https://homworks-website.vercel.app/kitchen-one-wall.html"><figure><img src="assets/img/kitchen-straight.jpg" alt="One-wall modular kitchen" loading="lazy"></figure><div><h3>One-wall</h3><p>Every workstation along a single wall – simple, unobstructed and ideal for a smaller villa or condo.</p></div></a>
+        <a class="kcard" href="https://homworks-website.vercel.app/kitchen-peninsular.html"><figure><img src="assets/img/kitchen-peninsular.jpg" alt="Peninsular modular kitchen" loading="lazy"></figure><div><h3>Peninsular</h3><p>A U-shape with a connected extension – extra counter, a breakfast corner and a defined open-plan space.</p></div></a>
+        <a class="kcard" href="https://homworks-website.vercel.app/kitchen-island.html"><figure><img src="assets/img/kitchen-island.jpg" alt="Island modular kitchen" loading="lazy"></figure><div><h3>Island</h3><p>Any layout, plus a freestanding island for prep, socialising and appliances.</p></div></a>
+    </div></div>
+    <div class="rail-nav">
+      <button type="button" class="round" id="kprev" aria-label="Previous layouts"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="round" id="knext" aria-label="Next layouts"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -118,10 +139,15 @@
   <div class="fac-h">
     <p class="eyebrow">In-House Manufacturing</p>
     <h2 id="facH">Delivered right on time.<br> Built to last a lifetime.</h2>
+    <p class="fac-sub">Our world-class manufacturing facility brings together cutting-<br>edge robotics, sophisticated automation and an unwavering<br> pursuit of excellence.</p>
   </div>
-  <div class="fac-photo">
+  <div class="fac-photo" id="facPhoto">
     <img src="assets/img/factory.webp" alt="Aerial view of a manufacturing campus" loading="lazy">
-    <p>Our world-class manufacturing facility brings<br> together cutting-edge robotics, sophisticated<br> automation and an unwavering pursuit of excellence.</p>
+    <button type="button" class="fac-play" id="facPlay" aria-describedby="facNote">
+      <span class="glass fac-btn" data-glass="bezel:30;bend:34;blur:3;fringe:.1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6Z"/></svg></span>
+      <span class="fac-cap">Watch our facility at work</span>
+    </button>
+    <p class="fac-note glass" id="facNote" role="status" data-glass="bezel:16;bend:18;blur:8;fringe:0" hidden>The factory video is coming soon.</p>
   </div>
 </section>
 
@@ -136,18 +162,33 @@
       <p class="t2-k">Trusted by</p>
       <h2 id="testiH">600+<br> customers<br> worldwide</h2>
       <ul class="stats">
-        <li><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10"/><path d="M12 17s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4Z"/></svg><b>14,000+</b><span>happy homes</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.500 3 8 7 9 4-1 7-4.500 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><b>10 years</b><span>on warranty</span></li>
-        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>30 days</b><span>from sign-off*</span></li>
+        <li><img src="assets/img/icon-bis.png" alt="" width="58" height="58"><b>BIS</b><span>certified</span></li>
+        <li><img src="assets/img/icon-warranty.png" alt="" width="58" height="58"><b>Warranty +</b><span>Service after sales</span></li>
+        <li><img src="assets/img/icon-finishes.png" alt="" width="58" height="58"><b>1000+</b><span>finishes</span></li>
       </ul>
     </div>
-    <div class="t2-win" id="twin"><div class="ttrack" id="ttrack"><article class="tc"><img class="tbg" src="assets/img/t-bg.webp" alt=""><button type="button" class="ph play" data-video="assets/video/home-tour.mp4" aria-label="Play the home walkthrough video"><img src="assets/img/tour-poster.webp" alt="A living room opening onto a garden" loading="lazy"></button><p class="tq">They transformed our home into a beautiful, welcoming space we absolutely love.</p><div class="who"><span class="av"><img src="assets/img/t-avatar.webp" alt="" loading="lazy"></span><div><b>Priya Ramesh, Homemaker</b><small>Chennai, Tamil Nadu</small></div></div></article><article class="tc"><img class="tbg" src="assets/img/t-bg.webp" alt=""><div class="ph"><img src="assets/img/living-room.jpg" alt="" loading="lazy"></div><p class="tq">They understood not just our Pinterest board, but the way our family actually lives.</p><div class="who"><span class="av">M</span><div><b>Meera &amp; Arjun</b><small>3BHK, Bangalore</small></div></div></article><article class="tc"><img class="tbg" src="assets/img/t-bg.webp" alt=""><div class="ph"><img src="assets/img/dining.jpg" alt="" loading="lazy"></div><p class="tq">Every small concern was answered before it became a problem. That is rare.</p><div class="who"><span class="av">V</span><div><b>Vignesh Kumar</b><small>Villa, Coimbatore</small></div></div></article><article class="tc"><img class="tbg" src="assets/img/t-bg.webp" alt=""><div class="ph"><img src="assets/img/bedroom.jpg" alt="" loading="lazy"></div><p class="tq">It feels polished, but it also feels like us. We did not know both were possible.</p><div class="who"><span class="av">A</span><div><b>Aditi Shah</b><small>2BHK, Chennai</small></div></div></article></div></div>
+    <div class="t2-win" id="twin"><div class="ttrack" id="ttrack"><article class="tc"><img class="tbg" src="assets/img/t-bg.webp" alt=""><button type="button" class="ph play" aria-label="Play the video"><img src="assets/img/story-poster.webp" alt="A bright living room with a sofa and an indoor plant" loading="lazy"><span class="glass story-btn" data-glass="bezel:22;bend:24;blur:1.5;fringe:.12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z"/></svg></span></button><p class="tq">They transformed our home into a beautiful, welcoming space we absolutely love.</p><div class="who"><span class="av"><img src="assets/img/t-avatar.webp" alt="" loading="lazy"></span><div><b>Priya Ramesh, Homemaker</b><small>Chennai, Tamil Nadu</small></div></div></article><article class="tc"><img class="tbg" src="assets/img/t-bg.webp" alt=""><div class="ph"><img src="assets/img/living-room.jpg" alt="" loading="lazy"></div><p class="tq">They understood not just our Pinterest board, but the way our family actually lives.</p><div class="who"><span class="av">M</span><div><b>Meera &amp; Arjun</b><small>3BHK, Bangalore</small></div></div></article><article class="tc"><img class="tbg" src="assets/img/t-bg.webp" alt=""><div class="ph"><img src="assets/img/dining.jpg" alt="" loading="lazy"></div><p class="tq">Every small concern was answered before it became a problem. That is rare.</p><div class="who"><span class="av">V</span><div><b>Vignesh Kumar</b><small>Villa, Coimbatore</small></div></div></article><article class="tc"><img class="tbg" src="assets/img/t-bg.webp" alt=""><div class="ph"><img src="assets/img/bedroom.jpg" alt="" loading="lazy"></div><p class="tq">It feels polished, but it also feels like us. We did not know both were possible.</p><div class="who"><span class="av">A</span><div><b>Aditi Shah</b><small>2BHK, Chennai</small></div></div></article></div></div>
+  </div>
+</section>
+
+<!-- CLOSING BANNER -->
+<section class="close" aria-labelledby="closeH">
+  <img class="close-bg" src="assets/img/hero-bg.webp" alt="" loading="lazy">
+  <div class="close-in">
+    <h2 id="closeH">Let’s make <em>space</em><br> for what matters.</h2>
+    <p>your home starts here.</p>
+    <a class="close-btn" href="#book" data-focus-form>Book your free consultation</a>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M3 20c.5-3.5 3-5.6 6-5.6 1.2 0 2.2.3 3 .8M15 15.5l2.2 2.2 4.3-4.4"/></svg><span>Complimentary<br>consultation</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.2 9 7.4s-4 7.4-9 7.4c-1 0-2-.1-2.900-.4L4 20l1.4-3.600C3.900 15 3 13.300 3 11.400 3 7.2 7 4 12 4Z"/><path d="M8 9.800h8M8 13.2h5"/></svg><span>No-pressure<br>conversation</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path d="M15 3h6v6M21 3l-6 6"/></svg><span>We call within<br>24 hours</span></li>
+    </ul>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
+<footer class="foot" id="contact">
   <div class="canvas">
     <div class="fc-brand">
       <img src="assets/img/logo-footer.svg" alt="Homworks" width="176" height="42">
@@ -159,15 +200,14 @@
       <p>538/2, Airport Service Rd, Peelamedu, Alagu Nagar, Civil Aerodrome Post, Coimbatore – 641014</p>
       <p class="w">Phone: <a href="tel:18008334500">1800 833 4500</a></p>
       <p class="w">Inquiries: <a href="mailto:enquiry@homworks.com">enquiry@homworks.com</a></p></div>
-    <div class="foot-line"></div>
     <p class="copy">© 2026 Homworks. All rights reserved.</p>
     <div class="socials"><a data-social="instagram" aria-label="Instagram"><img src="assets/img/soc-ig.svg" alt=""></a><a data-social="facebook" aria-label="Facebook"><img src="assets/img/soc-fb.svg" alt=""></a><a data-social="x" aria-label="X"><img src="assets/img/soc-x.svg" alt=""></a><a data-social="linkedin" aria-label="LinkedIn"><img src="assets/img/soc-in.svg" alt=""></a></div>
-    <img class="wordmark" src="assets/img/prominance.svg" alt="" aria-hidden="true">
   </div>
 </footer>
 
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/guide-data.js?v=1"></script>
-<script src="assets/js/main.js?v=1"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/glass.js?v=4"></script>
+<script src="assets/js/guide-data.js?v=2"></script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>

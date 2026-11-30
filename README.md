@@ -1,6 +1,6 @@
 # Homworks marketing landing page
 
-A single static page, built from `Landing-HM.pdf`. It is separate from the main website: its own folder, repository and Vercel project. No build step.
+A single static page, built from `Landing-QR.pdf` (it replaced `Landing-HM.pdf`). It is separate from the main website: its own folder, repository and Vercel project. No build step.
 
 ## Preview
 
@@ -19,6 +19,7 @@ Import the repository, choose **Other** as the framework preset, and leave the b
 | `leadEndpoint` | URL that receives enquiry form submissions as a POST (a form service or a Google Apps Script). It must allow requests from this site. While empty, the form opens WhatsApp with the details filled in, and the visitor presses Send. |
 | `whatsapp` | Number used for the WhatsApp hand-off. |
 | `social` | Footer icon links. Empty icons are not clickable. |
+| `videos` | `factory` plays over the factory photo; while empty, the button says the video is coming soon. `story` is the testimonial video (a home walkthrough for now). |
 
 Fields sent to `leadEndpoint`: `name`, `phone`, `email`, `city`, `need`, `page`, plus any `utm_*`, `gclid` and `fbclid` values from the ad link.
 
@@ -27,7 +28,9 @@ After a submission succeeds, the page fires a `lead:sent` event on `document`. A
 ## To do before running ads
 
 - Set `leadEndpoint` and send one test enquiry.
-- Add the terms for the asterisks ("free*", "from sign-off*"). The design has none.
+- Add the factory video and the real testimonial video, or remove those play buttons.
+- Confirm the "1000+ finishes" figure.
+- Add the terms for the "free*" asterisk. The design has none.
 - Once the final address is known, make `og:image` in `index.html` a full URL so link previews show the picture.
 - Add analytics and ad pixels if needed. None are installed.
 
@@ -36,7 +39,16 @@ After a submission succeeds, the page fires a `lead:sent` event on `document`. A
     index.html                 page markup
     assets/css/style.css       styles; desktop sizes are the 1776px design scaled by --u
     assets/js/main.js          form, guide cards, "see all", testimonials
+    assets/js/glass.js         liquid glass effect (see below)
     assets/js/guide-data.js    text for the 16 guide cards
     assets/img, assets/video   images and the walkthrough video
 
 Links in the header and footer point to the main website (`https://homworks-website.vercel.app/`). Update them in `index.html` if its address changes.
+
+## Liquid glass
+
+Any element with the `glass` class and a `data-glass` attribute becomes liquid glass: the form panel and the video buttons. `glass.js` draws a displacement map to the element's size and corners and applies it with `backdrop-filter: url(#...)`, following <https://www.ekino.fr/publications/liquid-glass-in-css-and-svg/>.
+
+Only Chromium browsers (Chrome, Edge, Android Chrome) bend the background. Safari (including every iPhone browser) and Firefox show frosted glass instead.
+
+Tune one element with `data-glass="bezel:30;bend:48;blur:2;fringe:.07"`: rim width, how far the rim bends, frosting, and colour fringe.

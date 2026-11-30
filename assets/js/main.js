@@ -11,6 +11,55 @@
     var open = links.classList.toggle('show');
     burger.setAttribute('aria-expanded', open);
   });
+  links.addEventListener('click', function (e) { if (e.target.closest('a')) { links.classList.remove('show'); burger.setAttribute('aria-expanded', 'false'); } });
+
+  /* buttons that lead back to the form also put the cursor in it */
+  $$('[data-focus-form]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { $('#leadForm .f-name').focus({ preventScroll: true }); }, 700); }); });
+
+  /* ---------- what we design: cards open in turn; hover or tap opens one, a second tap follows its link ---------- */
+  var box = $('#cards'), cats = $$('.cat', box), shown = 2, loop = 0, DUR = 6000, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, inView = false;
+  box.style.setProperty('--dur', DUR + 'ms');
+  function openCat(i) { shown = (i + cats.length) % cats.length; cats.forEach(function (c, k) { c.classList.toggle('on', k === shown); }); }
+  function play() { clearInterval(loop); box.classList.remove('paused'); if (!calm && inView) loop = setInterval(function () { openCat(shown + 1); }, DUR); }
+  function hold() { clearInterval(loop); box.classList.add('paused'); }
+  function restart() { var bar = $('.prog i', cats[shown]); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; play(); }
+  cats.forEach(function (c, i) {
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && shown !== i) openCat(i); });
+    c.addEventListener('focus', function () { openCat(i); hold(); });
+    var wasOpen = true;
+    c.addEventListener('pointerdown', function () { wasOpen = shown === i; });
+    c.addEventListener('click', function (e) { if (!wasOpen) { e.preventDefault(); openCat(i); wasOpen = true; } });
+  });
+  box.addEventListener('mouseenter', hold);
+  box.addEventListener('mouseleave', restart);
+  if (window.IntersectionObserver) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) restart(); else clearInterval(loop); }, { threshold: .25 }).observe(box);
+
+  /* ---------- kitchen layouts rail ---------- */
+  var rail = $('#rail'), kt = $('#ktrack'), kcards = $$('.kcard', kt), kp = $('#kprev'), kn = $('#knext'), ki = 0;
+  function maxShift() { return Math.max(0, kcards[kcards.length - 1].offsetLeft + kcards[kcards.length - 1].offsetWidth - kcards[0].offsetLeft - rail.clientWidth); }
+  function slide(i) {
+    var step = kcards[1].offsetLeft - kcards[0].offsetLeft, last = Math.ceil((maxShift() - 1) / step);
+    ki = Math.max(0, Math.min(last, i));
+    kt.style.transform = 'translateX(' + (-Math.min(ki * step, maxShift())) + 'px)';
+    kp.disabled = ki === 0; kn.disabled = ki >= last; rail.classList.toggle('end', ki >= last);
+  }
+  kp.addEventListener('click', function () { slide(ki - 1); });
+  kn.addEventListener('click', function () { slide(ki + 1); });
+  kcards.forEach(function (c, i) { c.addEventListener('focus', function () { if (i < ki || c.offsetLeft - kcards[0].offsetLeft + c.offsetWidth > ki * (kcards[1].offsetLeft - kcards[0].offsetLeft) + rail.clientWidth) slide(i); rail.scrollLeft = 0; }); });
+  var kx = null;
+  rail.addEventListener('touchstart', function (e) { kx = e.touches[0].clientX; }, { passive: true });
+  rail.addEventListener('touchend', function (e) { if (kx === null) return; var dx = e.changedTouches[0].clientX - kx; kx = null; if (Math.abs(dx) > 45) slide(ki + (dx < 0 ? 1 : -1)); }, { passive: true });
+  window.addEventListener('resize', function () { slide(ki); });
+  slide(0);
+
+  /* ---------- videos: addresses come from config.js ---------- */
+  var VIDEOS = CFG.videos || {};
+  function player(src) { var v = document.createElement('video'); v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; return v; }
+  $('#facPlay').addEventListener('click', function () {
+    if (!VIDEOS.factory) { $('#facNote').hidden = false; return; }
+    var photo = $('#facPhoto'), v = player(VIDEOS.factory);
+    photo.appendChild(v); $('#facPlay').hidden = true; v.focus();
+  });
 
   /* ---------- footer social links ---------- */
   $$('[data-social]').forEach(function (a) {
@@ -167,11 +216,11 @@
   window.addEventListener('resize', function () { go(at); hideCard(); });
   go(0);
 
-  /* the still in the design carries its own play mark: swap it for the video on click */
+  /* testimonial video */
   $$('.ph.play', track).forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var v = document.createElement('video');
-      v.src = btn.getAttribute('data-video'); v.controls = true; v.autoplay = true; v.playsInline = true; v.loop = true;
+      if (!VIDEOS.story) return;
+      var v = player(VIDEOS.story); v.loop = true;
       var holder = document.createElement('div'); holder.className = 'ph'; holder.appendChild(v);
       btn.parentNode.replaceChild(holder, btn);
     });
