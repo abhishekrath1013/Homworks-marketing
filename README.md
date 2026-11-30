@@ -19,7 +19,7 @@ Import the repository, choose **Other** as the framework preset, and leave the b
 | `leadEndpoint` | URL that receives enquiry form submissions as a POST (a form service or a Google Apps Script). It must allow requests from this site. While empty, the form opens WhatsApp with the details filled in, and the visitor presses Send. |
 | `whatsapp` | Number used for the WhatsApp hand-off. |
 | `social` | Footer icon links. Empty icons are not clickable. |
-| `videos` | `factory` plays over the factory photo; while empty, the button says the video is coming soon. `story` is the testimonial video (a home walkthrough for now). |
+| `videos` | `factory` plays over the factory photo; while empty, there is no play button, and adding the video brings it back. `story` is the testimonial video (a home walkthrough for now). |
 
 Fields sent to `leadEndpoint`: `name`, `phone`, `email`, `city`, `need`, `page`, plus any `utm_*`, `gclid` and `fbclid` values from the ad link.
 
@@ -28,7 +28,7 @@ After a submission succeeds, the page fires a `lead:sent` event on `document`. A
 ## To do before running ads
 
 - Set `leadEndpoint` and send one test enquiry.
-- Add the factory video and the real testimonial video, or remove those play buttons.
+- Add the factory video (its play button then appears by itself) and the real testimonial video.
 - Confirm the "1000+ finishes" figure.
 - Add the terms for the "free*" asterisk. The design has none.
 - Once the final address is known, make `og:image` in `index.html` a full URL so link previews show the picture.

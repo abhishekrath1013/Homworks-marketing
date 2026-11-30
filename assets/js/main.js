@@ -140,11 +140,32 @@
   /* ---------- videos: addresses come from config.js ---------- */
   var VIDEOS = CFG.videos || {};
   function player(src) { var v = document.createElement('video'); v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; return v; }
+  $('#facPlay').hidden = !VIDEOS.factory;                  /* no button until there is a factory video to play */
   $('#facPlay').addEventListener('click', function () {
-    if (!VIDEOS.factory) { $('#facNote').hidden = false; return; }
     var photo = $('#facPhoto'), v = player(VIDEOS.factory);
     photo.appendChild(v); $('#facPlay').hidden = true; v.focus();
   });
+
+  /* ---------- factory photo: moves more slowly than the page (parallax) ---------- */
+  (function () {
+    var frame = $('#facPhoto'), pic = $('img', frame), waiting = false, ZOOM = 1.16;
+    if (calm) return;                                      /* the visitor asked for less motion: keep the photo still */
+    frame.classList.add('plx');
+    function place() {
+      waiting = false;
+      var r = frame.getBoundingClientRect(), vh = window.innerHeight;
+      /* spare photo above and below the frame once enlarged: the drift stays inside the smaller one, so no edge ever shows */
+      var extra = (ZOOM - 1) / 2 * pic.offsetHeight;
+      var room = Math.max(0, Math.min(extra - pic.offsetTop, pic.offsetTop + pic.offsetHeight + extra - frame.clientHeight) - 1);   /* 1px in hand for rounding */
+      var at = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / ((vh + r.height) / 2)));   /* 1 entering, -1 leaving */
+      pic.style.transform = 'translate3d(0,' + (-at * room).toFixed(1) + 'px,0) scale(' + ZOOM + ')';
+    }
+    function queue() { if (!waiting) { waiting = true; window.requestAnimationFrame(place); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    place();
+  })();
 
   /* ---------- footer social links ---------- */
   $$('[data-social]').forEach(function (a) {
